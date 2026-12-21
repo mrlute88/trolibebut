@@ -38,18 +38,20 @@
 /* Chibi AI Mascot floating above button - Kích thước nhỏ gọn tinh tế */
 .vnedu-mascot-container {
   position: absolute;
-  bottom: calc(100% - 10px);
+  bottom: calc(100% - 8px);
   left: 50%;
   transform: translateX(-50%);
-  width: 46px;
+  width: 68px;
+  height: 84px;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: flex-end;
   pointer-events: auto;
   cursor: grab;
   transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   z-index: 10;
-  animation: mascotBob 3.5s ease-in-out infinite;
+  animation: mascotBob 4s ease-in-out infinite;
 }
 
 .vnedu-mascot-container:active {
@@ -58,20 +60,62 @@
 
 @keyframes mascotBob {
   0%, 100% {
-    transform: translateX(-50%) translateY(0px) rotate(0deg);
+    transform: translateX(-50%) translateY(0px);
   }
   50% {
-    transform: translateX(-50%) translateY(-5px) rotate(1.2deg);
+    transform: translateX(-50%) translateY(-3px);
   }
 }
 
 .vnedu-mascot-img {
-  width: 44px;
-  height: auto;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 66px;
+  height: 82px;
+  object-fit: contain;
+  object-position: bottom center;
   display: block;
   filter: drop-shadow(0 4px 10px rgba(99, 102, 241, 0.35));
-  transition: transform 0.25s ease;
   pointer-events: none;
+  transform-origin: 50% 88%;
+}
+
+/* Trạng thái 1: Bé Bút giơ tay vẫy chào (ai-mascot-wave.png) */
+.vnedu-mascot-wave {
+  opacity: 1;
+  animation: mascotWaveState 8s ease-in-out infinite;
+}
+
+/* Trạng thái 2: Bé Bút cúi xuống cầm bút viết thẳng vào quyển sổ (ai-mascot-write.png) */
+.vnedu-mascot-write {
+  opacity: 0;
+  animation: mascotWriteState 8s ease-in-out infinite;
+}
+
+@keyframes mascotWaveState {
+  0%   { opacity: 1; transform: translateX(-50%) rotate(0deg); }
+  10%  { opacity: 1; transform: translateX(-50%) rotate(-5deg) translateY(-1px); }
+  20%  { opacity: 1; transform: translateX(-50%) rotate(5deg) translateY(-2px); }
+  30%  { opacity: 1; transform: translateX(-50%) rotate(-4deg) translateY(-1px); }
+  40%  { opacity: 1; transform: translateX(-50%) rotate(3deg) translateY(-1px); }
+  44%  { opacity: 1; transform: translateX(-50%) rotate(0deg); }
+  50%  { opacity: 0; transform: translateX(-50%) rotate(0deg) scale(0.97); }
+  94%  { opacity: 0; transform: translateX(-50%) rotate(0deg) scale(0.97); }
+  100% { opacity: 1; transform: translateX(-50%) rotate(0deg); }
+}
+
+@keyframes mascotWriteState {
+  0%   { opacity: 0; transform: translateX(-50%) rotate(0deg) scale(0.97); }
+  44%  { opacity: 0; transform: translateX(-50%) rotate(0deg) scale(0.97); }
+  50%  { opacity: 1; transform: translateX(-50%) rotate(0deg) translateY(0px); }
+  58%  { opacity: 1; transform: translateX(-50%) rotate(-1.5deg) translateY(1px); }
+  66%  { opacity: 1; transform: translateX(-50%) rotate(1.5deg) translateY(0px); }
+  74%  { opacity: 1; transform: translateX(-50%) rotate(-1.5deg) translateY(1px); }
+  82%  { opacity: 1; transform: translateX(-50%) rotate(1.5deg) translateY(0px); }
+  90%  { opacity: 1; transform: translateX(-50%) rotate(-0.5deg) translateY(0.5px); }
+  94%  { opacity: 1; transform: translateX(-50%) rotate(0deg); }
+  100% { opacity: 0; transform: translateX(-50%) rotate(0deg) scale(0.97); }
 }
 
 .vnedu-mascot-glow {
@@ -79,8 +123,8 @@
   bottom: 4px;
   left: 50%;
   transform: translateX(-50%);
-  width: 38px;
-  height: 9px;
+  width: 50px;
+  height: 11px;
   background: radial-gradient(ellipse, rgba(56, 189, 248, 0.55) 0%, rgba(192, 132, 252, 0.35) 50%, transparent 75%);
   border-radius: 50%;
   filter: blur(3px);
@@ -236,6 +280,25 @@
   pointer-events: none;
 }
 
+/* Bút chì nhỏ động lấp lánh bên quyển sổ trong Peeking Dock */
+.peeking-dock-bubble::after {
+  content: '✨';
+  position: absolute;
+  left: 6px;
+  bottom: 16px;
+  font-size: 10px;
+  pointer-events: none;
+  opacity: 0;
+  animation: dockSparkleWrite 2.2s ease-in-out infinite;
+}
+
+@keyframes dockSparkleWrite {
+  0%, 100% { opacity: 0; transform: translate(0, 2px) scale(0.6); }
+  25% { opacity: 0.95; transform: translate(4px, -2px) scale(1.1); }
+  50% { opacity: 0.3; transform: translate(9px, -6px) scale(0.8); }
+  75% { opacity: 0.9; transform: translate(12px, -3px) scale(1); }
+}
+
 @keyframes neonBreathing {
   0%, 100% {
     border-color: #38BDF8;
@@ -275,29 +338,21 @@
   pointer-events: none;
   user-select: none;
   display: block;
-  /* Animation bút viết - lắc lư nhẹ nhàng dễ thương */
-  animation: pencilWiggle 2.8s ease-in-out infinite;
-  transform-origin: 50% 90%;
+  /* Animation bé bút đang cầm viết viết vào quyển sổ dễ thương */
+  animation: pencilWiggle 2.1s ease-in-out infinite;
+  transform-origin: 65% 88%;
   filter: drop-shadow(0 3px 6px rgba(99, 102, 241, 0.3));
 }
 
-/* Bé bút đang viết - animation lắc lư nhẹ dễ thương */
+/* Bé bút đang cầm viết viết vào quyển sổ - nhịp đưa bút ngang rồi xuống dòng */
 @keyframes pencilWiggle {
-  0%, 100% {
-    transform: rotate(-4deg) translateY(0px);
-  }
-  20% {
-    transform: rotate(3deg) translateY(-2px);
-  }
-  40% {
-    transform: rotate(-5deg) translateY(1px);
-  }
-  60% {
-    transform: rotate(2deg) translateY(-1.5px);
-  }
-  80% {
-    transform: rotate(-3deg) translateY(0.5px);
-  }
+  0%   { transform: rotate(-4deg) translate(0px, 0px); }
+  16%  { transform: rotate(2.5deg) translate(-2.5px, -1.5px); }
+  32%  { transform: rotate(-5.5deg) translate(1px, 0.5px); }
+  48%  { transform: rotate(3deg) translate(-2px, -2px); }
+  64%  { transform: rotate(-4.5deg) translate(1.5px, 1px); }
+  80%  { transform: rotate(1.5deg) translate(-1px, -3px); }
+  100% { transform: rotate(-4deg) translate(0px, 0px); }
 }
 
 /* Khi hover: bé bút nhảy vui lên */
@@ -363,18 +418,18 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Outer 3D Porcelain Bezel */
+/* Outer 3D Porcelain Bezel - gọn gàng tinh tế hơn */
 .btn-pill-outer-bezel {
   display: inline-flex;
-  padding: 3.5px;
+  padding: 2.5px;
   background: linear-gradient(180deg, #FFFFFF 0%, #EFF6FF 100%);
   border: 1.5px solid rgba(255, 255, 255, 0.95);
   border-radius: 9999px;
   box-shadow: 
-    0 10px 20px -3px rgba(99, 102, 241, 0.35),
-    0 4px 8px -2px rgba(0, 0, 0, 0.1),
+    0 8px 16px -3px rgba(99, 102, 241, 0.32),
+    0 3px 6px -2px rgba(0, 0, 0, 0.08),
     inset 0 2px 3px rgba(255, 255, 255, 1),
-    inset 0 -2.5px 4px rgba(0, 0, 0, 0.08);
+    inset 0 -2px 3px rgba(0, 0, 0, 0.07);
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -385,7 +440,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 7px 18px;
+  padding: 4.5px 13px;
   border-radius: 9999px;
   background: linear-gradient(135deg, #38BDF8 0%, #60A5FA 25%, #818CF8 52%, #C084FC 80%, #F472B6 100%);
   box-shadow: 
@@ -410,13 +465,13 @@
 .btn-pill-content {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 5px;
   position: relative;
   z-index: 2;
 }
 
 .btn-pill-icon {
-  font-size: 15px;
+  font-size: 12.5px;
   filter: drop-shadow(0 1.5px 3px rgba(0, 0, 0, 0.2));
   transition: transform 0.25s ease;
 }
@@ -429,21 +484,21 @@
 
 .btn-pill-text {
   color: #FFFFFF !important;
-  font-size: 13.5px;
+  font-size: 11.5px;
   font-weight: 900 !important;
-  letter-spacing: 0.3px;
+  letter-spacing: 0.2px;
   white-space: nowrap;
-  text-shadow: 0 1.5px 3px rgba(15, 23, 42, 0.95), 0 2px 8px rgba(15, 23, 42, 0.6) !important;
+  text-shadow: 0 1.5px 3px rgba(15, 23, 42, 0.95), 0 2px 6px rgba(15, 23, 42, 0.55) !important;
   font-family: inherit;
   filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.4));
   transition: text-shadow 0.25s ease;
 }
 
 .btn-pill-sparkle-line {
-  font-size: 7.5px;
+  font-size: 6.5px;
   color: rgba(255, 255, 255, 0.95);
-  letter-spacing: 1px;
-  margin-top: -2px;
+  letter-spacing: 0.8px;
+  margin-top: -1px;
   line-height: 1;
   text-shadow: 0 1px 2px rgba(15, 23, 42, 0.8);
 }
@@ -528,8 +583,8 @@
 }
 
 .btn-key-inner-core {
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   background: linear-gradient(135deg, #FDE047 0%, #F59E0B 50%, #EA580C 100%);
   display: flex;
